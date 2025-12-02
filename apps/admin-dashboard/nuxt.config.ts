@@ -1,19 +1,15 @@
 export default defineNuxtConfig({
-  modules: [
-    '@nuxtjs/tailwindcss',
-    '@pinia/nuxt',
-    'nuxt-icon',
-  ],
+  modules: ["@nuxtjs/tailwindcss", "@pinia/nuxt", "@nuxt/icon"],
   runtimeConfig: {
-    directusUrl: '',
-    directusAdminToken: '',
-    openaiApiKey: '',
+    directusUrl: "",
+    directusAdminToken: "",
+    openaiApiKey: "",
     public: {
-      directusUrl: '',
-    }
+      directusUrl: "",
+    },
   },
   routeRules: {
-    '/api/**': { cache: false },
+    "/api/**": { cache: false },
   },
-  devtools: { enabled: true }
-})
+  devtools: { enabled: true },
+});

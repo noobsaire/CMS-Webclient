@@ -3,7 +3,10 @@
     "allow": [
       "mcp__MCP_DOCKER__mcp-find",
       "Bash(git -C \"D:\\Personal Projects\\directus\" status --ignored)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(pnpm install:*)",
+      "Bash(set CI=true)"
     ],
     "deny": [],
     "ask": []

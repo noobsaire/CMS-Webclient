@@ -16,7 +16,8 @@
   "dependencies": {
     "@ai-sdk/openai": "^2.0.76",
     "ai": "^5.0.106",
-    "openai": "^4.77.3"
+    "openai": "^4.77.3",
+    "zod": "^4.1.13"
   },
   "devDependencies": {
     "typescript": "^5.9.3"
