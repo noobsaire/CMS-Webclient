@@ -2,13 +2,25 @@
   "permissions": {
     "allow": [
       "mcp__MCP_DOCKER__mcp-find",
-      "Bash(git -C \"D:\\Personal Projects\\directus\" status --ignored)",
-      "Bash(git add:*)",
-      "Bash(git commit:*)",
-      "Bash(pnpm install:*)",
+      "mcp__MCP_DOCKER__fetch",
+      "Bash(git:*)",
+      "Bash(pnpm:*)",
+      "Bash(npm:*)",
+      "Bash(node:*)",
+      "Bash(tsc:*)",
+      "Bash(docker:*)",
+      "Bash(docker-compose:*)",
+      "Bash(ls:*)",
+      "Bash(pwd:*)",
+      "Bash(cat:*)",
+      "Bash(find:*)",
+      "Bash(grep:*)",
+      "Bash(mkdir:*)",
+      "Bash(cp:*)",
+      "Bash(mv:*)",
       "Bash(set CI=true)"
     ],
-    "deny": [],
-    "ask": []
+    "deny": ["Bash(rm -rf /)", "Bash(rm -rf ~)"],
+    "ask": ["Bash(rm:*)", "Bash(rmdir:*)"]
   }
 }
