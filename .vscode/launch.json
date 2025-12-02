@@ -1,0 +1,33 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Nuxt: Development (Admin Dashboard)",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/apps/admin-dashboard",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "dev"
+      ],
+      "console": "integratedTerminal",
+      "windows": {
+        "runtimeExecutable": "pnpm.cmd"
+      }
+    },
+    {
+      "name": "Nuxt: Development (Client Template)",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/apps/client-template",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "dev"
+      ],
+      "console": "integratedTerminal",
+      "windows": {
+        "runtimeExecutable": "pnpm.cmd"
+      }
+    }
+  ]
+}

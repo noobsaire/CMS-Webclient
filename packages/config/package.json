@@ -1,0 +1,17 @@
+{
+  "name": "@ai-generator/config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./eslint": "./eslint/index.js",
+    "./tailwind": "./tailwind/index.js",
+    "./typescript": "./typescript/index.ts"
+  },
+  "scripts": {
+    "lint": "echo \"Config package - no linting needed\""
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

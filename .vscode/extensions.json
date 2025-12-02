@@ -1,0 +1,17 @@
+{
+  "recommendations": [
+    "Vue.volar",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "bradlc.vscode-tailwindcss",
+    "antfu.iconify",
+    "antfu.unocss",
+    "sodafountain.pnpm",
+    "christian-kohler.path-intellisense",
+    "wayou.vscode-todo-highlight",
+    "streetsidesoftware.code-spell-checker",
+    "mhutchie.git-graph",
+    "ms-vscode.powershell",
+    "anthropic.claude-code"
+  ]
+}

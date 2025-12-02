@@ -1,0 +1,208 @@
+collections:
+  - collection: tenants
+    icon: group
+    note: Client organizations for multi-site management.
+    display_template: '{{ name }}'
+    fields:
+      - field: id
+        type: uuid
+        primary_key: true
+        schema:
+          is_generated: true
+        readonly: true
+      - field: name
+        type: string
+        validation:
+          required: true
+      - field: slug
+        type: string
+        validation:
+          required: true
+          unique: true
+      - field: domain
+        type: string
+        nullable: true
+      - field: status
+        type: string
+        default_value: active
+        options:
+          choices:
+            - value: active
+              text: Active
+            - value: inactive
+              text: Inactive
+            - value: suspended
+              text: Suspended
+      - field: created_at
+        type: datetime
+        schema:
+          is_generated: true
+        readonly: true
+      - field: updated_at
+        type: datetime
+        schema:
+          is_generated: true
+        readonly: true
+
+  - collection: sites
+    icon: website
+    note: Individual websites managed by a tenant.
+    display_template: '{{ name }}'
+    fields:
+      - field: id
+        type: uuid
+        primary_key: true
+        schema:
+          is_generated: true
+        readonly: true
+      - field: tenant_id
+        type: uuid
+        note: Link to the client organization (tenant).
+        relation:
+          collection: tenants
+          field: id
+          type: many-to-one
+          junction_field: tenant
+      - field: name
+        type: string
+        validation:
+          required: true
+      - field: domain
+        type: string
+        validation:
+          required: true
+      - field: deployment_status
+        type: string
+        default_value: draft
+        options:
+          choices:
+            - value: draft
+              text: Draft
+            - value: building
+              text: Building
+            - value: deployed
+              text: Deployed
+            - value: failed
+              text: Failed
+      - field: nuxt_config
+        type: json
+        nullable: true
+        note: JSON configuration for Nuxt.js site.
+      - field: created_at
+        type: datetime
+        schema:
+          is_generated: true
+        readonly: true
+      - field: updated_at
+        type: datetime
+        schema:
+          is_generated: true
+        readonly: true
+
+  - collection: pages
+    icon: description
+    note: Pages for individual websites.
+    display_template: '{{ title }}'
+    fields:
+      - field: id
+        type: uuid
+        primary_key: true
+        schema:
+          is_generated: true
+        readonly: true
+      - field: site_id
+        type: uuid
+        note: Link to the parent website.
+        relation:
+          collection: sites
+          field: id
+          type: many-to-one
+          junction_field: site
+      - field: tenant_id
+        type: uuid
+        note: For multi-tenancy filtering (redundant with site_id, but good for direct filtering).
+        validation:
+          required: true
+      - field: title
+        type: string
+        validation:
+          required: true
+      - field: slug
+        type: string
+        validation:
+          required: true
+      - field: content
+        type: json
+        nullable: true
+        note: Structured content blocks for the page.
+      - field: seo_title
+        type: string
+        nullable: true
+      - field: seo_description
+        type: text
+        nullable: true
+      - field: status
+        type: string
+        default_value: draft
+        options:
+          choices:
+            - value: draft
+              text: Draft
+            - value: published
+              text: Published
+      - field: created_at
+        type: datetime
+        schema:
+          is_generated: true
+        readonly: true
+      - field: updated_at
+        type: datetime
+        schema:
+          is_generated: true
+        readonly: true
+
+  - collection: content_blocks
+    icon: widget
+    note: Reusable content sections for pages.
+    display_template: '{{ type }}'
+    fields:
+      - field: id
+        type: uuid
+        primary_key: true
+        schema:
+          is_generated: true
+        readonly: true
+      - field: tenant_id
+        type: uuid
+        note: Link to the client organization (tenant) for isolation.
+        validation:
+          required: true
+      - field: type
+        type: string
+        validation:
+          required: true
+        note: Type of content block (e.g., hero, features, testimonials).
+      - field: data
+        type: json
+        note: JSON data for the content block.
+      - field: ai_generated
+        type: boolean
+        default_value: false
+      - field: created_at
+        type: datetime
+        schema:
+          is_generated: true
+        readonly: true
+
+  - collection: directus_files
+    note: Add tenant_id for filtering to the standard Directus Files collection.
+    fields:
+      - field: tenant_id
+        type: uuid
+        nullable: true
+        note: Link to the client organization (tenant) for isolation.
+        relation:
+          collection: tenants
+          field: id
+          type: many-to-one
+          junction_field: tenant

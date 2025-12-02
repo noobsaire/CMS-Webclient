@@ -1,0 +1,22 @@
+{
+  "name": "@ai-generator/directus-client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "echo \"No tests yet\""
+  },
+  "dependencies": {
+    "@directus/sdk": "^20.2.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

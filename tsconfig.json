@@ -1,0 +1,37 @@
+{
+  "extends": "./packages/config/typescript/tsconfig.base.json",
+  "compilerOptions": {
+    "moduleResolution": "node",
+    "composite": true,
+    "baseUrl": ".",
+    "paths": {
+      "@ai-generator/*": [
+        "packages/*/src",
+        "packages/*"
+      ]
+    }
+  },
+  "references": [
+    {
+      "path": "./apps/admin-dashboard"
+    },
+    {
+      "path": "./apps/client-template"
+    },
+    {
+      "path": "./packages/ui"
+    },
+    {
+      "path": "./packages/directus-client"
+    },
+    {
+      "path": "./packages/ai-services"
+    },
+    {
+      "path": "./packages/config"
+    },
+    {
+      "path": "./packages/utils"
+    }
+  ]
+}

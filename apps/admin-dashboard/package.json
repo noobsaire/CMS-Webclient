@@ -1,0 +1,27 @@
+{
+  "name": "admin-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@ai-generator/ai-services": "workspace:*",
+    "@ai-generator/directus-client": "workspace:*",
+    "@ai-generator/ui": "workspace:*",
+    "@ai-generator/utils": "workspace:*",
+    "@ai-sdk/openai": "^2.0.76",
+    "@directus/sdk": "^20.2.0",
+    "@nuxtjs/tailwindcss": "^6.14.0",
+    "@pinia/nuxt": "^0.11.3",
+    "@vueuse/core": "^14.1.0",
+    "ai": "^5.0.106",
+    "nuxt": "^4.2.1",
+    "nuxt-icon": "1.0.0-beta.7",
+    "pinia": "^3.0.4"
+  }
+}
