@@ -19,9 +19,17 @@
       "Bash(cp:*)",
       "Bash(mv:*)",
       "Bash(set CI=true)",
-      "Bash(curl:*)"
+      "Bash(curl:*)",
+      "Bash(DIRECTUS_URL=http://localhost:8056 DIRECTUS_ADMIN_TOKEN=Tnnu2P7zvFnyamlXwFQ30ao1JrKXLHFs pnpm setup:schema:*)",
+      "Bash(set:*)"
     ],
-    "deny": ["Bash(rm -rf /)", "Bash(rm -rf ~)"],
-    "ask": ["Bash(rm:*)", "Bash(rmdir:*)"]
+    "deny": [
+      "Bash(rm -rf /)",
+      "Bash(rm -rf ~)"
+    ],
+    "ask": [
+      "Bash(rm:*)",
+      "Bash(rmdir:*)"
+    ]
   }
 }
