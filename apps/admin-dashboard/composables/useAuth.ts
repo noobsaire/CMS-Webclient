@@ -56,8 +56,8 @@ export const useAuth = () => {
   /**
    * Set current tenant
    */
-  const setCurrentTenant = async (tenantId: string) => {
-    authState.value.currentTenant = tenantId;
+  const setCurrentTenant = async (tenantId: string | null) => {
+    authState.value.currentTenant = tenantId || null;
     // TODO: Update user's current_tenant in Directus
   };
 
