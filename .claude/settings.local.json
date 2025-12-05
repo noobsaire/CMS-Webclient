@@ -31,5 +31,8 @@
       "Bash(rm:*)",
       "Bash(rmdir:*)"
     ]
+  },
+  "remote": {
+    "defaultEnvironmentId": "env_01LSZDetP4ijK7QtC3M82ZnG"
   }
 }

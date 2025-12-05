@@ -1,17 +1,19 @@
-import { createDirectus, rest, authentication } from '@directus/sdk';
-import type { Schema } from '@ai-generator/directus-client';
+import { createDirectus, rest, staticToken } from '@directus/sdk';
+import type { DirectusSchema } from '@ai-generator/directus-client';
 
-export default defineNuxtPlugin((nuxtApp) => {
+export default defineNuxtPlugin(() => {
   const config = useRuntimeConfig();
-  const directusUrl = config.public.directusUrl as string || 'http://localhost:8055';
+  const directusUrl = config.public.directusUrl as string;
+  const adminToken = config.directusAdminToken as string;
 
-  const directus = createDirectus<Schema>(directusUrl)
+  // Initialize Directus client with static token authentication
+  const directus = createDirectus<DirectusSchema>(directusUrl)
     .with(rest())
-    .with(authentication('json'));
+    .with(staticToken(adminToken));
 
   return {
     provide: {
-      directus
-    }
+      directus,
+    },
   };
 });
