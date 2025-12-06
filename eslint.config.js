@@ -1,3 +1,6 @@
+import tsParser from "@typescript-eslint/parser";
+import vueParser from "vue-eslint-parser";
+
 export default [
   {
     ignores: [
@@ -9,19 +12,42 @@ export default [
       "**/.turbo/**",
     ],
   },
+  // General rules for JS/TS files
   {
-    files: ["**/*.{js,mjs,cjs,ts,tsx,vue}"],
+    files: ["**/*.{js,mjs,cjs,ts,tsx}"],
     languageOptions: {
-      ecmaVersion: "latest",
-      sourceType: "module",
+      parser: tsParser,
+      parserOptions: {
+        ecmaVersion: "latest",
+        sourceType: "module",
+      },
       globals: {
-        // Node.js globals
         process: "readonly",
         console: "readonly",
-        // Browser globals
         window: "readonly",
         document: "readonly",
       },
+    },
+    plugins: {
+      "@typescript-eslint": {},
+    },
+    rules: {
+      "no-unused-vars": "off",
+      "no-undef": "off",
+    },
+  },
+  // Vue single-file component handling
+  {
+    files: ["**/*.vue"],
+    languageOptions: {
+      parser: vueParser,
+      parserOptions: {
+        parser: tsParser,
+        extraFileExtensions: [".vue"],
+      },
+    },
+    plugins: {
+      vue: {},
     },
     rules: {
       "no-unused-vars": "off",
