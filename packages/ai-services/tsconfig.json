@@ -3,19 +3,12 @@
   "compilerOptions": {
     "composite": true,
     "baseUrl": ".",
-    "rootDir": "src",
+    "rootDir": ".",
     "outDir": "dist",
     "paths": {
-      "@ai-generator/ai-services": [
-        "src/index.ts"
-      ]
+      "@ai-generator/ai-services": ["./index.ts"]
     }
   },
-  "include": [
-    "src/**/*"
-  ],
-  "exclude": [
-    "node_modules",
-    "dist"
-  ]
+  "include": ["./**/*.ts"],
+  "exclude": ["node_modules", "dist"]
 }

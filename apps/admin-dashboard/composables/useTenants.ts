@@ -1,5 +1,16 @@
-import { readItems, createItem, updateItem, deleteItem } from '@directus/sdk';
-import type { Tenant } from '@ai-generator/directus-client';
+import { readItems, createItem, updateItem, deleteItem } from "@directus/sdk";
+import type { Tenant } from "@ai-generator/directus-client";
+
+/**
+ * Generate a simple UUID v4
+ */
+function generateUUID() {
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+    const r = (Math.random() * 16) | 0;
+    const v = c === "x" ? r : (r & 0x3) | 0x8;
+    return v.toString(16);
+  });
+}
 
 /**
  * useTenants Composable
@@ -22,17 +33,17 @@ export const useTenants = () => {
 
     try {
       const items = await directus.request(
-        readItems('tenants', {
-          fields: ['*'],
-          sort: ['created_at'],
+        readItems("tenants", {
+          fields: ["*"],
+          sort: ["created_at"],
         }),
       );
 
       tenants.value = items as Tenant[];
       return items;
     } catch (err: any) {
-      error.value = err.message || 'Failed to fetch tenants';
-      console.error('Error fetching tenants:', err);
+      error.value = err.message || "Failed to fetch tenants";
+      console.error("Error fetching tenants:", err);
       return [];
     } finally {
       loading.value = false;
@@ -45,20 +56,20 @@ export const useTenants = () => {
   const getTenant = async (id: string) => {
     try {
       const items = await directus.request(
-        readItems('tenants', {
+        readItems("tenants", {
           filter: {
             id: {
               _eq: id,
             },
           },
-          fields: ['*'],
+          fields: ["*"],
           limit: 1,
         }),
       );
 
       return items[0] as Tenant | undefined;
     } catch (err: any) {
-      console.error('Error fetching tenant:', err);
+      console.error("Error fetching tenant:", err);
       return undefined;
     }
   };
@@ -71,13 +82,18 @@ export const useTenants = () => {
     error.value = null;
 
     try {
-      const tenant = await directus.request(createItem('tenants', data));
+      // Generate UUID for new tenant
+      const tenantData = {
+        ...data,
+        id: generateUUID(),
+      };
+      const tenant = await directus.request(createItem("tenants", tenantData));
 
       await fetchTenants(); // Refresh list
       return tenant as Tenant;
     } catch (err: any) {
-      error.value = err.message || 'Failed to create tenant';
-      console.error('Error creating tenant:', err);
+      error.value = err.message || "Failed to create tenant";
+      console.error("Error creating tenant:", err);
       throw err;
     } finally {
       loading.value = false;
@@ -92,13 +108,13 @@ export const useTenants = () => {
     error.value = null;
 
     try {
-      const tenant = await directus.request(updateItem('tenants', id, data));
+      const tenant = await directus.request(updateItem("tenants", id, data));
 
       await fetchTenants(); // Refresh list
       return tenant as Tenant;
     } catch (err: any) {
-      error.value = err.message || 'Failed to update tenant';
-      console.error('Error updating tenant:', err);
+      error.value = err.message || "Failed to update tenant";
+      console.error("Error updating tenant:", err);
       throw err;
     } finally {
       loading.value = false;
@@ -113,12 +129,12 @@ export const useTenants = () => {
     error.value = null;
 
     try {
-      await directus.request(deleteItem('tenants', id));
+      await directus.request(deleteItem("tenants", id));
       await fetchTenants(); // Refresh list
       return true;
     } catch (err: any) {
-      error.value = err.message || 'Failed to delete tenant';
-      console.error('Error deleting tenant:', err);
+      error.value = err.message || "Failed to delete tenant";
+      console.error("Error deleting tenant:", err);
       throw err;
     } finally {
       loading.value = false;

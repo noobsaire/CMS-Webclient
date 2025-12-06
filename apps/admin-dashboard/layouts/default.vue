@@ -1,7 +1,9 @@
 <template>
   <div class="min-h-screen bg-gray-50 flex">
     <!-- Sidebar -->
-    <aside class="w-64 bg-white border-r border-gray-200 min-h-screen flex flex-col">
+    <aside
+      class="w-64 bg-white border-r border-gray-200 min-h-screen flex flex-col"
+    >
       <div class="p-6 border-b border-gray-200">
         <h1 class="text-xl font-bold text-gray-900">AI Generator</h1>
         <p class="text-xs text-gray-500 mt-1">Agency Platform</p>
@@ -9,7 +11,9 @@
 
       <!-- Tenant Selector -->
       <div v-if="tenants.length > 0" class="p-4 border-b border-gray-200">
-        <label class="block text-xs font-medium text-gray-700 mb-2">Current Tenant</label>
+        <label class="block text-xs font-medium text-gray-700 mb-2"
+          >Current Tenant</label
+        >
         <select
           v-model="selectedTenant"
           @change="handleTenantChange"
@@ -28,7 +32,10 @@
           class="flex items-center px-4 py-2 text-gray-700 rounded-lg hover:bg-gray-100"
           active-class="bg-blue-50 text-blue-600 font-medium"
         >
-          <Icon name="material-symbols:dashboard-outline" class="w-5 h-5 mr-3" />
+          <Icon
+            name="material-symbols:dashboard-outline"
+            class="w-5 h-5 mr-3"
+          />
           Dashboard
         </NuxtLink>
         <NuxtLink
@@ -52,7 +59,10 @@
           class="flex items-center px-4 py-2 text-gray-700 rounded-lg hover:bg-gray-100"
           active-class="bg-blue-50 text-blue-600 font-medium"
         >
-          <Icon name="material-symbols:auto-awesome-outline" class="w-5 h-5 mr-3" />
+          <Icon
+            name="material-symbols:auto-awesome-outline"
+            class="w-5 h-5 mr-3"
+          />
           AI Studio
         </NuxtLink>
         <NuxtLink
@@ -67,8 +77,10 @@
 
       <div class="p-4 border-t border-gray-200">
         <div v-if="user" class="flex items-center mb-3 px-2">
-          <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white text-sm font-medium">
-            {{ user.first_name?.[0] || 'U' }}
+          <div
+            class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white text-sm font-medium"
+          >
+            {{ user.first_name?.[0] || "U" }}
           </div>
           <div class="ml-3 flex-1 min-w-0">
             <p class="text-sm font-medium text-gray-900 truncate">
@@ -98,7 +110,7 @@
 const { user, fetchUser, setCurrentTenant, logout } = useAuth();
 const { tenants, fetchTenants } = useTenants();
 
-const selectedTenant = ref('');
+const selectedTenant = ref("");
 
 // Fetch user and tenants on mount
 onMounted(async () => {

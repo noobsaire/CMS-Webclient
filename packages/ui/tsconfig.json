@@ -3,19 +3,13 @@
   "compilerOptions": {
     "composite": true,
     "baseUrl": ".",
-    "rootDir": "src",
+    "rootDir": ".",
     "outDir": "dist",
+    "jsx": "preserve",
     "paths": {
-      "@ai-generator/ui": [
-        "src/index.ts"
-      ]
+      "@ai-generator/ui": ["./index.ts"]
     }
   },
-  "include": [
-    "src/**/*"
-  ],
-  "exclude": [
-    "node_modules",
-    "dist"
-  ]
+  "include": ["./**/*.ts", "./**/*.vue"],
+  "exclude": ["node_modules", "dist"]
 }

@@ -32,6 +32,9 @@ services:
       CACHE_STORE: redis
       REDIS: "redis://:${REDIS_PASSWORD}@redis:6379"
       PUBLIC_URL: ${DIRECTUS_PUBLIC_URL}
+      CORS_ENABLED: "true"
+      CORS_ORIGIN: "http://localhost:3000,http://localhost:3001,http://localhost:3002"
+      CORS_CREDENTIALS: "true"
       # Email settings (optional, uncomment and configure if needed)
       # MAIL_DRIVER: smtp
       # MAIL_HOST: ${MAIL_HOST}

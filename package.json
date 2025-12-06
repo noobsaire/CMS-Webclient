@@ -12,7 +12,8 @@
     "clean": "rm -rf node_modules apps/*/node_modules packages/*/node_modules && turbo prune --scope=@ai-generator/ai-services --build-mode --docker",
     "prepare": "husky",
     "setup:schema": "tsx scripts/setup-schema.ts",
-    "setup:test-data": "tsx scripts/create-test-data.ts"
+    "setup:test-data": "tsx scripts/create-test-data.ts",
+    "test:multi-tenant": "tsx scripts/test-multi-tenant-isolation.ts"
   },
   "keywords": [],
   "author": "",
@@ -22,13 +23,17 @@
     "@directus/sdk": "^20.2.0",
     "@directus/types": "^13.4.0",
     "@types/node": "^24.10.1",
+    "@typescript-eslint/eslint-plugin": "^8.48.1",
+    "@typescript-eslint/parser": "^8.48.1",
     "eslint": "^9.39.1",
+    "eslint-plugin-vue": "^10.6.2",
     "husky": "^9.1.7",
     "lint-staged": "^16.2.7",
     "prettier": "^3.7.3",
     "tsx": "^4.21.0",
     "turbo": "^2.6.1",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vue-eslint-parser": "^10.2.0"
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx,vue}": [
